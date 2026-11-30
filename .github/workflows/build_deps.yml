@@ -25,7 +25,8 @@ jobs:
     name: Build Deps
     if: inputs.build-deps-only || inputs.valid-cache != true
     # if: true
-    runs-on: ${{ inputs.os }}
+    # The current windows-latest image has no Visual Studio 2022, which test_build.bat uses.
+    runs-on: ${{ inputs.os == 'windows-latest' && 'windows-2022' || inputs.os }}
     env:
       date:
     steps:
@@ -53,6 +54,8 @@ jobs:
         run: |
             choco install strawberryperl
             .\test_build.bat deps
+            # test_build.bat doesn't pass on errors: stop here if nothing was built.
+            if (!(Test-Path "${{ github.workspace }}/deps/build/OrcaSlicer_dep")) { Write-Error "Dependencies were not built (see the log above)"; exit 1 }
             .\test_build.bat pack
             cd ${{ github.workspace }}/deps/build
 
