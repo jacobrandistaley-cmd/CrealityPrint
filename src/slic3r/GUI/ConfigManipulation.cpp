@@ -1325,6 +1325,8 @@ void ConfigManipulation::toggle_print_fff_options(DynamicPrintConfig *config, co
     toggle_line("acceleration_limit_mess", false/*config->opt_bool("acceleration_limit_mess_enable")*/);
     toggle_line("speed_limit_to_height", false/*config->opt_bool("speed_limit_to_height_enable")*/);
 	bool use_beam_interlocking = config->opt_bool("interlocking_beam");
+    // Both are ignored by the slicer when beam interlocking is used.
+    toggle_line("mmu_segmented_region_max_width", !use_beam_interlocking);
     toggle_line("mmu_segmented_region_interlocking_depth", !use_beam_interlocking);
     toggle_line("interlocking_beam_width", use_beam_interlocking);
     toggle_line("interlocking_orientation", use_beam_interlocking);

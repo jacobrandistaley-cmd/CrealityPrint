@@ -90,6 +90,15 @@ jobs:
           WindowsSDKVersion: '10.0.22000.0\'
         run: .\test_build.bat slicer
 
+      # The built program (the install folder), as a download on the run's page.
+      - name: Upload the Windows build
+        if: inputs.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrealityPrint-Windows-${{ env.ver }}
+          path: ${{ github.workspace }}/build/OrcaSlicer
+          retention-days: 30
+
       # - name: Create installer Win
       #   if: inputs.os == 'windows-latest'
       #   working-directory: ${{ github.workspace }}/build
