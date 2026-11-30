@@ -97,6 +97,7 @@ jobs:
         with:
           name: CrealityPrint-Windows-${{ env.ver }}
           path: ${{ github.workspace }}/build/OrcaSlicer
+          if-no-files-found: error
           retention-days: 30
 
       # - name: Create installer Win
